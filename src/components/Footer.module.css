@@ -1,0 +1,87 @@
+.footer {
+    border-top: 1px solid var(--border);
+    margin-top: 6rem;
+    padding: 3rem 0 2rem;
+}
+
+.inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 2rem;
+    margin-bottom: 2.5rem;
+}
+
+.brand {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.logoMark {
+    color: var(--accent);
+    font-size: 0.75rem;
+}
+
+.logoText {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--cream);
+}
+
+.tagline {
+    font-size: 0.8rem;
+    color: var(--cream-dim);
+    max-width: 260px;
+    line-height: 1.6;
+}
+
+.nav {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    text-align: right;
+}
+
+.nav a {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cream-dim);
+    transition: color 0.2s;
+}
+
+.nav a:hover {
+    color: var(--cream);
+}
+
+.bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.06em;
+    color: var(--cream-dim);
+    opacity: 0.6;
+}
+
+@media (max-width: 500px) {
+    .top {
+        flex-direction: column;
+    }
+
+    .nav {
+        text-align: left;
+    }
+}

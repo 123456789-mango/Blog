@@ -1,0 +1,239 @@
+.main {
+    padding-top: 80px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* Hero */
+.hero {
+    padding: 5rem 2rem 0;
+    max-width: 1100px;
+    margin: 0 auto;
+    animation: fadeUp 0.7s ease both;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(24px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.heroInner {
+    max-width: 600px;
+}
+
+.heroEyebrow {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--cream-dim);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1.25rem;
+}
+
+.dot {
+    color: var(--accent);
+    font-size: 0.55rem;
+}
+
+.heroTitle {
+    font-family: var(--serif);
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 900;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    color: var(--cream);
+    margin-bottom: 1.5rem;
+}
+
+.heroSub {
+    font-size: 1rem;
+    color: var(--cream-dim);
+    max-width: 380px;
+    line-height: 1.7;
+}
+
+.heroRule {
+    margin-top: 3.5rem;
+    height: 1px;
+    background: linear-gradient(to right, var(--accent) 80px, var(--border) 80px);
+}
+
+/* Section label */
+.sectionLabel {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 1.5rem;
+}
+
+/* Featured */
+.featured {
+    padding: 4rem 0;
+}
+
+.featuredCard {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    transition: border-color 0.3s;
+    animation: fadeUp 0.7s 0.1s ease both;
+}
+
+.featuredCard:hover {
+    border-color: #3a3530;
+}
+
+.featuredImage {
+    position: relative;
+    overflow: hidden;
+    height: 420px;
+}
+
+.featuredImage img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.7) saturate(0.7);
+    transition: transform 0.6s ease;
+}
+
+.featuredCard:hover .featuredImage img {
+    transform: scale(1.04);
+}
+
+.featuredCategory {
+    position: absolute;
+    top: 1.25rem;
+    left: 1.25rem;
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    background: var(--accent);
+    color: #fff;
+    padding: 0.3rem 0.7rem;
+}
+
+.featuredBody {
+    background: var(--bg-2);
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.featuredMeta {
+    display: flex;
+    gap: 0.5rem;
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    color: var(--cream-dim);
+    letter-spacing: 0.06em;
+}
+
+.featuredTitle {
+    font-family: var(--serif);
+    font-size: clamp(1.6rem, 3vw, 2.4rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--cream);
+}
+
+.featuredExcerpt {
+    font-size: 0.9rem;
+    color: var(--cream-dim);
+    line-height: 1.75;
+}
+
+.featuredCta {
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-light);
+    margin-top: 0.5rem;
+}
+
+/* Grid */
+.grid {
+    padding: 2rem 0 4rem;
+}
+
+.gridHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.filters {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.filter {
+    font-family: var(--mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--cream-dim);
+    padding: 0.35rem 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.filter:hover {
+    border-color: var(--cream-dim);
+    color: var(--cream);
+}
+
+.filterActive {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+@media (max-width: 768px) {
+    .featuredCard {
+        grid-template-columns: 1fr;
+    }
+
+    .featuredImage {
+        height: 260px;
+    }
+
+    .featuredBody {
+        padding: 2rem;
+    }
+}
