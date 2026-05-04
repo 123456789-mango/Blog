@@ -1,9 +1,9 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import Footer from './components/Footer';
 import Navbar from './components/Navbar';
-import About from './pages/About';
+import About from './pages/about';
 import Home from './pages/Home';
-import Post from './pages/Post';
+import Post from './pages/post';
 
 export default function App() {
   return (
