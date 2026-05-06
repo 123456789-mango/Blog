@@ -1,30 +1,52 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { posts } from '../data/posts';
+import { api } from '../services/api';
 import styles from './Post.module.css';
 
-function renderContent(content) {
-    return content.split('\n\n').map((block, i) => {
-        if (block.startsWith('## ')) {
-            return <h2 key={i} className={styles.heading}>{block.slice(3)}</h2>;
-        }
-        return <p key={i} className={styles.paragraph}>{block}</p>;
-    });
+// Safe HTML renderer for post content
+function renderHTMLContent(html) {
+    return <div dangerouslySetInnerHTML={{ __html: html }} />;
 }
 
 export default function Post() {
     const { slug } = useParams();
     const navigate = useNavigate();
-    const post = posts.find(p => p.slug === slug);
-    const postIndex = posts.findIndex(p => p.slug === slug);
-    const prev = posts[postIndex - 1];
-    const next = posts[postIndex + 1];
+    const [post, setPost] = useState(null);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
+    const [allPosts, setAllPosts] = useState([]);
 
     useEffect(() => {
         window.scrollTo(0, 0);
     }, [slug]);
 
-    if (!post) {
+    useEffect(() => {
+        async function loadPost() {
+            try {
+                // Fetch all posts to find prev/next
+                const allData = await api.getPosts();
+                const transformed = api.transformPosts(allData);
+                setAllPosts(transformed);
+
+                // Find current post
+                const current = transformed.find(p => p.slug === slug);
+                if (!current) throw new Error('Post not found');
+                
+                setPost(current);
+            } catch (err) {
+                setError(err.message);
+            } finally {
+                setLoading(false);
+            }
+        }
+        loadPost();
+    }, [slug]);
+
+    if (loading) {
+        return <main className={styles.main}><p className={styles.loading}>Loading...</p></main>;
+    }
+
+    if (error || !post) {
         return (
             <div className={styles.notFound}>
                 <h1>Post not found</h1>
@@ -32,6 +54,11 @@ export default function Post() {
             </div>
         );
     }
+
+    // Find prev/next posts
+    const postIndex = allPosts.findIndex(p => p.slug === slug);
+    const prev = allPosts[postIndex - 1];
+    const next = allPosts[postIndex + 1];
 
     return (
         <main className={styles.main}>
@@ -51,6 +78,7 @@ export default function Post() {
                         <span>{post.date}</span>
                         <span className={styles.sep}>·</span>
                         <span>{post.readTime}</span>
+                        {post.author && <><span className={styles.sep}>·</span><span>By {post.author}</span></>}
                     </div>
                 </div>
             </div>
@@ -60,8 +88,17 @@ export default function Post() {
                 <p className={styles.lead}>{post.excerpt}</p>
                 <div className={styles.divider} />
                 <div className={styles.content}>
-                    {renderContent(post.content)}
+                    {renderHTMLContent(post.content)}
                 </div>
+                
+                {/* Optional: Render gallery if exists */}
+                {post.gallery?.length > 0 && (
+                    <div className={styles.gallery}>
+                        {post.gallery.map((img, i) => (
+                            <img key={i} src={img} alt={`${post.title} gallery ${i + 1}`} />
+                        ))}
+                    </div>
+                )}
             </article>
 
             {/* Prev / Next */}
